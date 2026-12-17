@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>育成ボード（花制作・設営告別）</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--ink:#1f2723;--sub:#66716b;--line:#d8ddd5;--head:#e9ede5;--acc:#2f5d50;--a:#cdebd6;--b:#d5e4f7;--c:#ffe3a8;--bad:#a83a2f}
+@media (prefers-color-scheme:dark){:root{--bg:#141716;--card:#1d2120;--ink:#e7ebe8;--sub:#9aa59f;--line:#353b38;--head:#262c2a;--acc:#83c2ac;--a:#1f4a31;--b:#223a5c;--c:#57430f;--bad:#ff9a8d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 4px}h1{font-size:18px;margin:0 8px 0 0}h2{font-size:15px;margin:0 0 8px}
+nav{width:100%;order:3}.level{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.tag{width:5em;font-size:12px;color:var(--sub);flex:none}.l-member button{font-size:15px;font-weight:700}.l-member .setting{margin-left:auto}#status{color:var(--sub);margin-left:auto;font-size:12px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 11px;max-width:100%}
+button{cursor:pointer}button.on,button.primary{background:var(--acc);border-color:var(--acc);color:var(--bg)}button.danger{color:var(--bad)}button:disabled{opacity:.45;cursor:default}
+main{padding:8px 16px 32px;max-width:1200px}#msg{margin:8px 16px;padding:8px 12px;border-radius:8px;background:var(--c);display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}.sub{color:var(--sub);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.kpis .card{margin:0}.kpis b{display:block;font-size:26px;line-height:1.3}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:12px}
+table{border-collapse:separate;border-spacing:0;width:100%}th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle;min-width:72px}
+th{background:var(--head);font-weight:600;font-size:12px}th:first-child,td.first{position:sticky;left:0;z-index:1;text-align:left;min-width:130px;background:var(--head)}
+td.click{cursor:pointer}td.click:hover{outline:2px solid var(--acc);outline-offset:-2px}
+.r◎{background:var(--a)}.r〇{background:var(--b)}.r△{background:var(--c)}.mark{font-size:18px;line-height:1.2}
+.chip{display:inline-block;border-radius:5px;padding:0 8px}
+.meter{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--head);margin-top:4px;min-width:90px}.meter i{display:block;height:100%}
+.meter .r◎{background:#4f9e6c}.meter .r〇{background:#5b8ccc}.meter .r△{background:#d9a12f}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.hbar{flex:1;height:10px;background:var(--head);border-radius:5px;overflow:hidden;display:flex}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.form label,.f label{display:block;font-size:12px;color:var(--sub)}.form select,.form input{width:100%}
+.crit h3{margin:0 0 6px;font-size:14px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.opt{text-align:left;display:flex;gap:8px;align-items:flex-start;font-size:13px}.opt .mark{flex:none}
+.opt.sel{border:2px solid var(--acc);font-weight:600}.crit input{width:100%;margin-top:6px}
+.big{display:flex;gap:8px;flex-wrap:wrap}.big button{font-size:16px;min-width:120px}.big button.sel{border:2px solid var(--acc);font-weight:700}
+#modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:12px;z-index:10}
+#box{background:var(--card);border-radius:12px;padding:16px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:12px}
+button.member{text-align:left;padding:12px 14px;border-radius:10px}.member b{font-size:16px}
+td.text{text-align:left;min-width:220px;font-size:13px}.pick{display:flex;gap:4px;justify-content:center}.pick button{min-width:40px;font-size:16px;padding:4px 8px}.pick button.sel{border:2px solid var(--acc);font-weight:700}
+.row button{white-space:nowrap;flex:none}.areas button{font-size:15px;font-weight:700;padding:8px 18px}.areas{border-bottom:2px solid var(--line);padding-bottom:10px}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}.addrow input{flex:1;min-width:180px}
+.f label{margin:8px 0 2px}.f input,.f textarea,.f select{width:100%}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.msel{display:flex;gap:8px;align-items:center}.msel span{font-size:12px;color:var(--sub)}.msel select{flex:1;font-weight:700}
+.seg{display:flex;margin-top:8px;background:var(--head);border-radius:10px;padding:3px;gap:3px;overflow-x:auto}.seg button{flex:1 0 auto;border:0;background:none;white-space:nowrap}.seg button.on{background:var(--acc);color:var(--bg);font-weight:700}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--sub);padding:4px}.tabbar button.on{background:var(--head);color:var(--ink);font-weight:700}.tabbar .ic{font-size:20px;line-height:1.3}
+.stack{display:grid;gap:8px}.wide{width:100%}.rec{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;text-align:left}
+.linkname{border:0;background:none;padding:0;font-size:16px;font-weight:700;min-height:0!important}
+.dots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.dot{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:left;font-size:12px;line-height:1.3}.dot b{font-size:18px}
+.line{margin-top:10px}.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.big-mark{font-size:24px;border-radius:8px;min-width:44px;text-align:center}
+.hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hist button{font-size:13px}
+@media (max-width:640px){
+ header{position:sticky;top:0;z-index:7;background:var(--bg);padding:8px 12px 6px;border-bottom:1px solid var(--line);gap:4px}h1{font-size:14px;margin:0}nav{order:3}
+ main{padding:10px 12px calc(96px + env(safe-area-inset-bottom))}#msg{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;margin:0;box-shadow:0 2px 10px #0004}
+ button,select,input,textarea{min-height:44px}input,select,textarea{font-size:16px}
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpis .card{padding:8px 10px}.kpis b{font-size:22px}.two{grid-template-columns:1fr;gap:0}.form{grid-template-columns:1fr}.opts{grid-template-columns:1fr}
+ .row.check{flex-direction:column;align-items:stretch}.row.check .pick button,.line .pick button{flex:1}.pick button{font-size:20px}
+ .big button{flex:1 1 100%}.actions button{flex:1 1 auto}.actions .primary{flex-basis:100%;font-weight:700}
+ th,td{min-width:0;padding:6px}th:first-child,td.first{min-width:72px}.compact th:nth-child(2),.compact td:nth-child(2),.compact th:nth-child(6),.compact td:nth-child(6){display:none}
+ #modal{align-items:flex-end;padding:0}#box{width:100%;max-height:92vh;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+/* 分野ごとの色：フル=ピンク、セミ=水色、設営=淡い緑 */
+:root[data-cat=full]{--bg:#fff1f6;--card:#fffbfd;--head:#ffe1ed;--line:#f6c9da;--acc:#c23d76}
+:root[data-cat=semi]{--bg:#eef9fe;--card:#fbfeff;--head:#daf1fc;--line:#c0e3f4;--acc:#14769f}
+:root[data-cat=setup]{--bg:#f3fbf2;--card:#fdfffc;--head:#e3f5e1;--line:#cfe9cc;--acc:#44794c}
+@media (prefers-color-scheme:dark){
+:root[data-cat=full]{--bg:#1d1318;--card:#291b22;--head:#3a2530;--line:#53343f;--acc:#ff9ec4}
+:root[data-cat=semi]{--bg:#10191e;--card:#17242b;--head:#1f333d;--line:#2f4956;--acc:#8fd4f2}
+:root[data-cat=setup]{--bg:#131a13;--card:#1b251b;--head:#253325;--line:#374a37;--acc:#a9dcaa}
+}
+.reply{border-top:2px solid var(--line);margin-top:14px;padding-top:12px}.wait{border-color:var(--acc);border-width:2px}
+</style></head><body>
+<header><h1>✿ 育成ボード</h1>
+<nav id="nav"></nav><span id="status">読み込み中…</span></header>
+<div id="msg" role="alert"></div>
+<main id="main"></main>
+<div id="modal"><div id="box" role="dialog" aria-modal="true"></div></div>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+function h(tag,a,...kids){const e=document.createElement(tag);for(const k in a||{}){const v=a[k];if(v==null||v===false)continue;if(k.startsWith("on"))e[k]=v;else if(k==="class")e.className=v;else if(k==="value")e.value=v;else e.setAttribute(k,v===true?"":v)}for(const c of kids.flat(3))if(c!=null&&c!==false)e.append(c.nodeType?c:String(c));return e}
+const MARKS=["◎","〇","△"], SKILL={"◎":"安定して制作","〇":"一人で制作","△":"練習中"}, QUAL={"◎":"合格","〇":"要改善","△":"再指導"};
+const todayStr=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format(new Date());
+const md=d=>d?`${+d.slice(5,7)}/${+d.slice(8)}`:"";
+const data={sheets:[],people:[],checks:[],training:[],siteChecks:[],marks:[]}, loaded={};
+const ready=()=>Object.keys(data).every(k=>loaded[k]);
+let db=null, view="main", sheetId=null, personId=null, draft=null, saving=false;
+
+const byOrder=(a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name),"ja");
+const sheet=()=>data.sheets.find(s=>s.id===sheetId)||data.sheets[0];
+const items=s=>(s.items||[]).filter(i=>!i.hidden);
+const people=()=>data.people.filter(p=>!p.hidden);
+const personName=id=>(data.people.find(p=>p.id===id)||{}).name||"（削除済み）";
+const history=(pid,sid,iid)=>data.checks.filter(c=>c.personId===pid&&c.sheetId===sid&&c.itemId===iid).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
+const latest=(pid,sid,iid)=>{const l=history(pid,sid,iid).filter(c=>c.rating);return l[l.length-1]||null};
+function judge(s,marks){const v=(s.criteria||[]).map(c=>marks[c.id]).filter(Boolean);if(!v.length)return null;
+ const n=m=>v.filter(x=>x===m).length, pass=s.passMin||6;
+ const r=n("△")?"△":n("◎")>=pass?"◎":"〇";
+ return{mark:r,label:r==="△"?"△ 再指導":r==="◎"?"◎ 合格":"〇 要改善",a:n("◎"),b:n("〇"),c:n("△"),filled:v.length}}
+
+function say(t){$("#msg").textContent=t||"";$("#msg").style.display=t?"block":"none"}
+function explain(e){const c=e&&e.code;return c==="permission-denied"?"保存できませんでした。利用の許可がありません。":c==="resource-exhausted"?"本日の無料利用枠の上限に達した可能性があります。時間をおいてお試しください。":"保存できませんでした。通信状況を確認して、もう一度お試しください。"}
+async function write(fn){if(!db){say("保存するにはログインしてください。");return false}
+ say("");$("#status").textContent="保存中…";
+ try{await fn();$("#status").textContent="保存しました";return true}catch(e){$("#status").textContent="";say(explain(e));return false}}
+const put=(col,obj)=>{const {id,...body}=obj;return write(()=>(id?db.collection(col).doc(id):db.collection(col).doc()).set(body))};
+
+/* ---- modal ---- */
+const show=(...n)=>{$("#box").replaceChildren(...n.flat(4).filter(Boolean));$("#modal").style.display="flex"};
+const close=()=>{$("#modal").style.display="none"};
+$("#modal").onclick=e=>{if(e.target.id==="modal")close()};
+function confirmBtn(label,run){let armed=false;const b=h("button",{class:"danger",onclick:()=>{if(!armed){armed=true;b.textContent="もう一度押して確定";return}run()}},label);return b}
+function formModal(title,fields,onSave,extra){
+ const els={}, err=h("p",{class:"sub",role:"alert"});
+ const rows=fields.map(([k,label,val,type])=>{els[k]=type==="area"?h("textarea",{rows:2}):h("input",{type:type||"text"});els[k].value=val??"";return[h("label",{},label),els[k]]});
+ const ok=h("button",{class:"primary",onclick:async()=>{const v={};for(const k in els)v[k]=els[k].value.trim();
+   if(fields[0]&&!v[fields[0][0]]){err.textContent=fields[0][1]+"を入力してください";return}
+   ok.disabled=true;if(await onSave(v))close();else{ok.disabled=false;err.textContent=$("#msg").textContent}}},"保存");
+ show(h("h2",{},title),h("div",{class:"f"},rows),err,h("div",{class:"actions"},ok,h("button",{onclick:close},"やめる"),extra));
+}
+
+/* ---- shared parts ---- */
+function sheetTabs(){return data.sheets.map(s=>h("button",{class:s.id===sheet().id?"on":null,onclick:()=>{sheetId=s.id;render()}},s.name))}
+const meter=(counts,total)=>h("div",{class:"meter",role:"img","aria-label":MARKS.map(m=>m+counts[m]).join(" ")},MARKS.map(m=>h("i",{class:"r"+m,style:`width:${total?counts[m]/total*100:0}%`})));
+const tally=(pid,s)=>{const c={"◎":0,"〇":0,"△":0};items(s).forEach(i=>{const l=latest(pid,s.id,i.id);if(l)c[l.rating]++});return c};
+
+/* ---- 見える化 ---- */
+/* ---- 設営・告別の共通 ---- */
+let memberTab="top", siteDraft=null;
+let who="";try{who=localStorage.getItem("who")||""}catch(e){}
+const pending=new Set();
+const cfg=id=>data.training.find(t=>t.id===id)||{};
+const live=(id,key)=>(cfg(id)[key]||[]).filter(x=>!x.hidden);
+const mark=(pid,key)=>data.marks.find(m=>m.id===pid+"."+key)||{};
+const CLISTS=[["setsuei","設営チェックリスト"],["kokubetsu","告別チェックリスト"]];
+const chip=(r,t)=>h("span",{class:"chip r"+(r||"")},t);
+function listStat(pid,id){const I=live(id,"items"),c={"◎":0,"〇":0,"△":0};I.forEach(i=>{const r=mark(pid,id+"."+i.id).rating;if(r)c[r]++});
+ const res=c["△"]?["△","△あり・再試験"]:c["◎"]>=(cfg(id).passMin||15)?["◎","基準クリア"]:c["◎"]+c["〇"]?["〇","進行中"]:["","未実施"];return{c,n:I.length,res}}
+function certStat(pid,id){const A=live("standard","axes"),v=A.map(a=>mark(pid,`cert.${id}.${a.id}`).rating).filter(Boolean);
+ return !v.length?["","未判定"]:v.includes("△")?["△","不認定"]:v.length===A.length&&v.every(x=>x==="◎")?["◎","認定"]:["〇","継続指導"]}
+const siteList=pid=>data.siteChecks.filter(c=>c.personId===pid).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+function siteJudge(marks){const C=live("site","criteria"),v=C.map(c=>marks[c.id]).filter(Boolean);if(!v.length)return null;
+ const n=m=>v.filter(x=>x===m).length,pass=cfg("site").passMin||8,r=n("△")?"△":n("◎")>=pass?"◎":"〇";
+ return{mark:r,label:r==="△"?"△ 要是正（再確認）":r==="◎"?"◎ 設営完了OK":"〇 要手直し",a:n("◎"),b:n("〇"),c:n("△"),filled:v.length,total:C.length,pass}}
+
+/* ---- スマホ表示 ---- */
+const mq=matchMedia("(max-width:640px)"), narrow=()=>mq.matches;
+mq.addEventListener("change",()=>{if(ready())render()});
+function mobileNav(){
+ const main=view==="main";
+ const sel=h("select",{"aria-label":"メンバー",onchange:e=>move(()=>{view="main";selId=e.target.value})},people().map(p=>h("option",{value:p.id},p.name)));sel.value=selId;
+ const seg=(on,label,fn)=>h("button",{class:on?"on":null,"aria-pressed":String(!!on),onclick:()=>move(fn)},label);
+ const tab=(on,icon,label,fn)=>h("button",{class:on?"on":null,"aria-current":on?"page":null,onclick:()=>move(fn)},h("span",{class:"ic","aria-hidden":"true"},icon),label);
+ return[main?h("label",{class:"msel"},h("span",{},"メンバー"),sel):h("div",{class:"msel"},h("b",{},"設定")),
+  main&&ready()?h("div",{class:"seg"},data.sheets.map(s=>seg(cat===s.id,s.name,()=>{cat=s.id})),seg(cat==="setup","設営・告別",()=>{cat="setup"})):null,
+  h("div",{class:"tabbar"},tab(main&&mode==="view","📊","見える化",()=>{view="main";mode="view"}),tab(main&&mode==="input","✏️","チェック入力",()=>{view="main";mode="input"}),tab(!main,"⚙️","設定",()=>{view="settings"}))].filter(Boolean);
+}
+const ledgerCards=(p,s)=>h("div",{},items(s).map(i=>{const H=history(p.id,s.id,i.id),l=latest(p.id,s.id,i.id);
+ return h("div",{class:"card"},h("div",{class:"itemhead"},h("div",{},h("b",{},i.name),h("div",{class:"sub"},[i.time,i.price].filter(Boolean).join(" ／ "))),h("span",{class:"big-mark"+(l?" r"+l.rating:"")},l?l.rating:"―")),
+  h("div",{class:"hist"},H.map(c=>h("button",{class:c.rating?"r"+c.rating:"",onclick:()=>detail(c.id)},`${c.rating||"―"} ${md(c.date)} ${c.checker||""}`)),h("button",{onclick:()=>startCheck(p.id,i.id)},"＋ チェック")))}));
+const siteCards=L=>h("div",{},L.map(c=>{const j=siteJudge(c.marks||{});return h("button",{class:"wide rec",onclick:()=>siteDetail(c.id)},h("span",{},`${md(c.date)} ${c.venue||""}`),j?chip(j.mark,j.label):"―")}));
+const certCards=(p,rows,prefix,titleOf)=>h("div",{},rows.map(x=>h("div",{class:"card"},h("b",{},titleOf(x)),h("span",{class:"sub"},"　"+(x.stage||x.req||"")),
+  CLISTS.map(([id,l])=>h("div",{class:"line"},h("div",{class:"sub"},l.slice(0,2)+"の基準"),h("div",{},x[id]),picker(p,`${prefix}.${id}.${x.id}`,`${titleOf(x)}（${l.slice(0,2)}）`))))));
+/* ---- 対象者本人の是正・コメント ---- */
+const hasReply=r=>Object.values(r.reply||{}).some(Boolean);
+const needsReply=r=>!hasReply(r)&&Object.keys(r.marks||{}).length>0;
+function replyBox(col,rec,crits){
+ const rows=crits.filter(k=>["〇","△"].includes((rec.marks||{})[k.id])||(rec.comments||{})[k.id]||(rec.reply||{})[k.id]).map(k=>({id:k.id,label:`${(rec.marks||{})[k.id]||""} ${k.name}`,note:(rec.comments||{})[k.id]}));
+ rows.push({id:"all",label:"全体"});
+ const els=rows.map(r=>{const e=h("textarea",{rows:2,"aria-label":r.label+"の是正・コメント",placeholder:"言われたこと、直したこと、次にどうするか"});e.value=(rec.reply||{})[r.id]||"";return[r,e]});
+ const msg=h("span",{class:"sub",role:"status"},rec.replyAt?`最終記入 ${md(rec.replyAt)}`:"");
+ return h("div",{class:"reply f"},h("h2",{},`振り返り・是正コメント（${personName(rec.personId)}さん記入）`),h("p",{class:"sub"},"口頭のフィードバックを受けたあと、本人が振り返って書きます。"),
+  els.map(([r,e])=>[h("label",{},r.label,r.note?`　指摘：${r.note}`:""),e]),
+  h("div",{class:"actions"},h("button",{class:"primary",onclick:async()=>{
+    const reply={};els.forEach(([r,e])=>{if(e.value.trim())reply[r.id]=e.value.trim()});msg.textContent="保存中…";
+    const ok=await write(()=>db.collection(col).doc(rec.id).update({reply,replyAt:todayStr()}));
+    msg.textContent=ok?"保存しました":$("#msg").textContent}},"振り返りを保存"),msg));
+}
+function waitCard(p){
+ let list=[];
+ if(cat==="setup"){
+  list=siteList(p.id).filter(needsReply).map(c=>({t:`現場設営　${md(c.date)} ${c.venue||""}`,open:()=>siteDetail(c.id)}));
+  CLISTS.forEach(([id,l])=>live(id,"items").forEach(i=>{const m=mark(p.id,id+"."+i.id);if(m.rating==="△"&&!m.reply)list.push({t:`${l.slice(0,2)}　${i.text}`,open:()=>editMark(p,id+"."+i.id,i.text)})}));
+ }else{
+  const s=sheet();
+  list=data.checks.filter(c=>c.personId===p.id&&c.sheetId===s.id&&needsReply(c)).sort((a,b)=>b.date.localeCompare(a.date)).map(c=>({t:`${md(c.date)} ${(s.items.find(i=>i.id===c.itemId)||{}).name||""}`,open:()=>detail(c.id)}));
+ }
+ return list.length?h("div",{class:"card wait"},h("h2",{},`振り返りの記入待ち（${list.length}件）`),list.map(x=>h("div",{class:"row"},h("span",{},x.t),h("button",{onclick:x.open},"記入")))):null;
+}
+
+/* ---- 画面の切り替え：メンバー → 分野 → 見える化／チェック入力 ---- */
+let selId="", cat="", mode="view", setupTab="site";
+const drafts={}, siteDrafts={};
+const dkey=()=>selId+"|"+cat;
+function setHash(){const t=view==="main"&&selId?"#m-"+selId:"";if(location.hash===t)return;try{window.history.replaceState(null,"",t||location.pathname+location.search)}catch(e){}}
+function fromHash(){const m=location.hash.match(/^#m-(.+)$/);if(m){selId=m[1];view="main"}}
+function move(fn){fn();say("");setHash();render();scrollTo(0,0)}
+function openMember(id,tab){move(()=>{view="main";selId=id;
+ if(tab==="skill"){cat=sheetId;mode="view"}else if(tab){cat="setup";mode=tab==="site"?"view":"input";setupTab=tab}else mode="view"})}
+function startCheck(pid,iid){move(()=>{view="main";selId=pid;cat=sheetId;mode="input";personId=pid;const d=newDraft();d.itemId=iid;drafts[dkey()]=d})}
+function startSite(pid,rec){move(()=>{view="main";selId=pid;cat="setup";mode="input";setupTab="site";siteDrafts[pid]=rec?JSON.parse(JSON.stringify(rec)):newSite(pid)})}
+function fixSelection(){
+ if(!people().some(p=>p.id===selId))selId=people()[0]?people()[0].id:"";
+ if(cat!=="setup"&&!data.sheets.some(s=>s.id===cat))cat=data.sheets[0]?data.sheets[0].id:"setup";
+ if(view!=="settings"&&cat!=="setup")sheetId=cat;
+}
+function navBar(){
+ if(narrow())return mobileNav();
+ const btn=(on,label,fn,cls)=>h("button",{class:(on?"on ":"")+(cls||""),"aria-pressed":String(!!on),onclick:()=>move(fn)},label);
+ const main=view==="main";
+ const rows=[h("div",{class:"level l-member"},h("span",{class:"tag"},"メンバー"),people().map(p=>btn(main&&selId===p.id,p.name,()=>{view="main";selId=p.id})),btn(!main,"⚙ 設定",()=>{view="settings"},"setting"))];
+ if(main&&ready()){
+  rows.push(h("div",{class:"level l-cat"},h("span",{class:"tag"},"分野"),data.sheets.map(s=>btn(cat===s.id,s.name,()=>{cat=s.id})),btn(cat==="setup","設営・告別",()=>{cat="setup"})));
+  if(selId)rows.push(h("div",{class:"level"},h("span",{class:"tag"},"画面"),btn(mode==="view","見える化",()=>{mode="view"}),btn(mode==="input","チェック入力",()=>{mode="input"})));
+ }
+ return rows;
+}
+function page(){
+ if(view==="settings")return settings();
+ if(!selId)return[h("p",{},"メンバーがまだいません。"),h("button",{class:"primary",onclick:()=>move(()=>{view="settings"})},"設定でメンバーを追加")];
+ const p=people().find(x=>x.id===selId);personId=p.id;
+ const head=h("div",{class:"bar"},h("h2",{style:"margin:0"},p.name+"さん"),h("button",{onclick:()=>editName(p)},"名前を編集"));
+ let body;
+ if(cat==="setup")body=mode==="view"?[waitCard(p),setupView(p)]:setupInput(p);
+ else if(mode==="view")body=[waitCard(p),ledger(p),weakCard(p)];
+ else{const k=dkey();draft=drafts[k]||newDraft();body=input();drafts[k]=draft}
+ return[head,body];
+}
+function weakCard(p){
+ const s=sheet(),mine=data.checks.filter(c=>c.personId===p.id&&c.sheetId===s.id);
+ const weak=(s.criteria||[]).map(c=>{let b=0,t=0,n=0;mine.forEach(k=>{const m=(k.marks||{})[c.id];if(m){n++;if(m==="〇")b++;if(m==="△")t++}});return{c,b,t,n}}).filter(x=>x.b+x.t).sort((x,y)=>(y.t*2+y.b)/y.n-(x.t*2+x.b)/x.n);
+ return h("div",{class:"card"},h("h2",{},"品質の課題（〇・△が多い順）"),weak.length?weak.map(({c,b,t,n})=>h("div",{class:"row"},h("span",{},c.name),h("span",{class:"sub"},`△${t} 〇${b}／${n}`))):h("p",{class:"sub"},"品質チェックで〇・△が付くと、ここに出ます。"));
+}
+
+/* ---- 設営・告別（個人） ---- */
+function setupView(p){
+ const follow=[];CLISTS.forEach(([id,l])=>live(id,"items").forEach(i=>{const m=mark(p.id,id+"."+i.id);if(m.rating==="△")follow.push([l,i.text,m.comment])}));
+ const steps=live("standard","steps"), one=(pid,key)=>{const r=mark(pid,key).rating;return r?chip(r,r):"―"};
+ return[h("div",{class:"two"},CLISTS.map(([id,l])=>{const t=listStat(p.id,id),c=certStat(p.id,id);return h("div",{class:"card"},h("h2",{},l),h("p",{},`◎${t.c["◎"]}　〇${t.c["〇"]}　△${t.c["△"]}／${t.n}項目　`,chip(t.res[0],t.res[1])),meter(t.c,t.n),h("p",{},`一人${l.slice(0,2)}の認定：`,chip(c[0],c[1])),h("button",{onclick:()=>openMember(p.id,id)},"項目を見る・入力"))})),
+  h("h2",{},"到達STEP"),h("div",{class:"wrap"},h("table",{},h("thead",{},h("tr",{},["STEP","段階","設営","告別"].map(x=>h("th",{},x)))),
+   h("tbody",{},steps.map(x=>h("tr",{},h("td",{class:"first"},x.step),h("td",{},x.stage),CLISTS.map(([id])=>h("td",{class:"click",onclick:()=>openMember(p.id,"cert")},one(p.id,`step.${id}.${x.id}`)))))))),
+  h("h2",{},"現場設営の品質"),siteHistory(p),
+  h("div",{class:"card"},h("h2",{},"要フォロー（△）"),follow.length?follow.map(([a,b,c])=>h("div",{class:"row"},h("span",{},b,h("div",{class:"sub"},[a,c].filter(Boolean).join("　"))))):h("p",{class:"sub"},"現在、対象はありません。"))];
+}
+function setupInput(p){
+ const TABS=[["site","現場設営チェック"],["cert","到達STEP・認定"],...CLISTS];
+ const bar=h("div",{class:"bar"},TABS.map(([k,l])=>h("button",{class:setupTab===k?"on":null,onclick:()=>move(()=>{setupTab=k})},l)));
+ let body;
+ if(setupTab==="site"){siteDraft=siteDrafts[p.id]||newSite(p.id);siteDrafts[p.id]=siteDraft;body=siteInput()}
+ else body=setupTab==="cert"?cert(p):checklist(p,setupTab);
+ return[bar,body];
+}
+function editName(p){formModal("名前の編集",[["name","名前",p.name]],v=>put("people",{...clone(p),name:v.name}),
+ confirmBtn("一覧から外す",async()=>{if(await put("people",{...clone(p),hidden:true}))close()}))}
+function memberSettings(){
+ const name=h("input",{type:"text",placeholder:"メンバーの名前を入力","aria-label":"メンバーの名前"});
+ const add=async()=>{const v=name.value.trim();if(!v){say("名前を入力してください");return}name.value="";name.blur();
+  if(!await put("people",{name:v,order:data.people.length}))name.value=v;render()};
+ name.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)add()};
+ return h("div",{class:"card"},h("h2",{},"メンバー"),h("div",{class:"addrow"},name,h("button",{class:"primary",onclick:add},"追加")),
+  people().map(p=>h("div",{class:"row"},h("span",{},p.name),h("button",{onclick:()=>editName(p)},"編集"))));
+}
+
+/* 累積表 */
+function ledger(p){
+ if(!data.sheets.length)return[h("p",{},"「設定」で制作表を追加してください。")];
+ const s=sheet(), I=items(s);
+ const H=I.map(i=>history(p.id,s.id,i.id)), n=Math.max(1,...H.map(x=>x.length)), t=tally(p.id,s);
+ return[
+  h("div",{class:"card"},h("div",{},MARKS.map(m=>h("span",{class:"chip r"+m,style:"margin-right:8px"},`${m} ${SKILL[m]} ${t[m]}`)),h("span",{class:"sub"},`未経験 ${I.length-t["◎"]-t["〇"]-t["△"]}`)),meter(t,I.length)),
+  narrow()?ledgerCards(p,s):h("div",{class:"wrap"},h("table",{},
+   h("thead",{},h("tr",{},h("th",{},"制作項目"),h("th",{},"標準時間・金額"),Array.from({length:n},(_,k)=>h("th",{},`${k+1}回目`)),h("th",{},"追加"))),
+   h("tbody",{},I.map((i,r)=>h("tr",{},h("td",{class:"first",title:i.desc||""},h("div",{class:"sub"},i.cat||""),i.name),
+     h("td",{},i.time||"",h("div",{class:"sub"},i.price||"")),
+     Array.from({length:n},(_,k)=>{const c=H[r][k];return c?h("td",{class:"click"+(c.rating?" r"+c.rating:""),onclick:()=>detail(c.id)},h("div",{class:"mark"},c.rating||"―"),h("div",{class:"sub"},`${md(c.date)} ${c.checker||""}`)):h("td",{})}),
+     h("td",{},h("button",{"aria-label":i.name+"のチェックを入力",onclick:()=>startCheck(p.id,i.id)},"＋")))))))];
+}
+
+/* ---- 1項目の評価（チェックリスト・STEP・認定） ---- */
+async function setMark(pid,key,next){
+ const id=pid+"."+key;if(pending.has(id))return false;
+ const cur=mark(pid,key),past=[...(cur.history||[])];
+ if(cur.rating&&(cur.rating!==next.rating||cur.date!==next.date))past.push({rating:cur.rating,date:cur.date,checker:cur.checker,comment:cur.comment||"",reply:cur.reply||""});
+ pending.add(id);
+ const ok=await write(()=>db.collection("marks").doc(id).set({personId:pid,key,rating:next.rating,date:next.date,checker:next.checker,comment:next.comment||"",reply:next.reply!==undefined?next.reply:(cur.rating===next.rating&&cur.date===next.date?cur.reply||"":""),history:past.slice(-30)}));
+ pending.delete(id);return ok;
+}
+function editMark(p,key,title){
+ const cur=mark(p.id,key);
+ const rating=h("select",{},h("option",{value:""},"未評価"),MARKS.map(m=>h("option",{value:m},m))),date=h("input",{type:"date"}),checker=h("input",{type:"text"}),reply=h("textarea",{rows:3,placeholder:"どう直したか、次にどうするか"});reply.value=cur.reply||"";
+ rating.value=cur.rating||"";date.value=cur.date||todayStr();checker.value=cur.checker||who;
+ show(h("h2",{},title),h("div",{class:"f"},h("label",{},"評価"),rating,h("label",{},"日付"),date,h("label",{},"確認者"),checker,h("label",{},`振り返り・是正コメント（${p.name}さん記入）`),reply),
+  (cur.history||[]).length?[h("p",{class:"sub"},"これまでの記録"),cur.history.slice().reverse().map(x=>h("div",{class:"row"},h("span",{class:"sub"},`${x.date||""} ${x.checker||""} ${x.comment||""}${x.reply?"　是正："+x.reply:""}`),chip(x.rating,x.rating)))]:null,
+  h("div",{class:"actions"},h("button",{class:"primary",onclick:async()=>{if(await setMark(p.id,key,{rating:rating.value,date:date.value,checker:checker.value.trim(),comment:cur.comment,reply:reply.value.trim()}))close()}},"保存"),h("button",{onclick:close},"閉じる")));
+}
+function picker(p,key,title){
+ const cur=mark(p.id,key);
+ return h("div",{},h("div",{class:"pick"},MARKS.map(m=>h("button",{class:cur.rating===m?"sel r"+m:"","aria-pressed":String(cur.rating===m),"aria-label":title+" "+m,onclick:async()=>{
+   if(cur.rating===m){editMark(p,key,title);return}
+   if(!who.trim()){say("先に、上の「確認者」に名前を入れてください。");scrollTo(0,0);return}
+   await setMark(p.id,key,{rating:m,date:todayStr(),checker:who.trim(),comment:cur.comment})}},m))),
+  h("button",{class:"sub",style:"border:0;background:none;text-decoration:underline",onclick:()=>editMark(p,key,title)},cur.date?`${md(cur.date)} ${cur.checker||""}${cur.comment||cur.reply?" 💬":""}`:"詳細"));
+}
+function checkerBar(){const e=h("input",{type:"text",placeholder:"あなたの名前",oninput:ev=>{who=ev.target.value;try{localStorage.setItem("who",who)}catch(x){}}});e.value=who;
+ return h("div",{class:"bar"},h("label",{},"確認者　",e),h("span",{class:"sub"},"◎〇△を押すと今日の日付で保存します。日付の変更やコメントは「詳細」から。"))}
+function checklist(p,id){
+ const I=live(id,"items"),t=listStat(p.id,id),steps=[...new Set(I.map(i=>i.step))];
+ return[checkerBar(),
+  h("div",{class:"card"},h("p",{},`◎${t.c["◎"]}　〇${t.c["〇"]}　△${t.c["△"]}／全${t.n}項目　`,chip(t.res[0],t.res[1])),meter(t.c,t.n),
+   h("p",{class:"sub"},`基準：◎${cfg(id).passMin||15}個以上、△が1個でもあれば再試験。　◎ 一人で安定して実施できる／〇 確認・声掛けがあればできる／△ 未達・要指導`)),
+  h("div",{class:"wrap compact"},h("table",{},h("thead",{},h("tr",{},["STEP","対象","◎","〇","△","達成率","判定"].map(x=>h("th",{},x)))),
+   h("tbody",{},steps.map(s=>{const g=I.filter(i=>i.step===s),n=m=>g.filter(i=>mark(p.id,id+"."+i.id).rating===m).length,a=n("◎"),c=n("△");
+    return h("tr",{},h("td",{class:"first"},s,h("div",{class:"sub"},g[0].stage||"")),h("td",{},g.length),h("td",{},a),h("td",{},n("〇")),h("td",{},c),h("td",{},Math.round(a/g.length*100)+"%"),h("td",{},a===g.length?"★ STEPクリア":c?"要フォロー（△あり）":"進行中"))})))),
+  steps.map(s=>{const g=I.filter(i=>i.step===s);return h("div",{class:"card"},h("h2",{},`${s}　${g[0].stage||""}`),
+   g.map(i=>h("div",{class:"row check"},h("span",{},h("div",{class:"sub"},i.cat),i.text),picker(p,id+"."+i.id,i.text))))})];
+}
+function cert(p){
+ const note="育成方針：安全 ＞ 品質 ＞ 時間　／　指導：見本 → 一緒に → 見守り → 単独評価　／　対象：標準仕様・通常会場の案件";
+ const table=(rows,first,prefix,titleOf)=>narrow()?certCards(p,rows,prefix,titleOf):h("div",{class:"wrap"},h("table",{},h("thead",{},h("tr",{},h("th",{},first),h("th",{},"一人設営の基準"),h("th",{},"設営"),h("th",{},"一人告別式の基準"),h("th",{},"告別"))),
+   h("tbody",{},rows.map(x=>h("tr",{},h("td",{class:"first"},titleOf(x),h("div",{class:"sub"},x.stage||x.req||"")),CLISTS.map(([id,l])=>[h("td",{class:"text"},x[id]),h("td",{},picker(p,`${prefix}.${id}.${x.id}`,`${titleOf(x)}（${l.slice(0,2)}）`))]))))));
+ return[checkerBar(),h("p",{class:"sub"},note),
+  h("h2",{},"1. STEP別 到達スタンダード"),table(live("standard","steps"),"STEP","step",x=>x.step),
+  h("h2",{},"2. 一人設営・一人告別式 認定チェック（STEP 4 到達判定）"),
+  h("p",{class:"sub"},"高額・フルオーダー・特殊施工・特殊宗教形式・初めての会場・判断難度の高い案件は、上位者確認が必須です。"),
+  table(live("standard","axes"),"評価軸","cert",x=>x.name),
+  h("div",{class:"card"},CLISTS.map(([id,l])=>{const c=certStat(p.id,id);return h("p",{},`一人${l.slice(0,2)}の総合認定：`,chip(c[0],c[1]))}),h("p",{class:"sub"},"5項目すべて◎で認定。△が1つでもあれば不認定。"))];
+}
+
+/* ---- 現場設営の品質チェック ---- */
+function newSite(pid){return{personId:pid||"",date:todayStr(),venue:"",checker:who,marks:{},comments:{},note:""}}
+function siteHistory(p){
+ const L=siteList(p.id),C=live("site","criteria");
+ return[h("div",{class:"bar"},h("button",{class:"primary",onclick:()=>startSite(p.id)},"＋ 現場設営チェックを入力")),
+  L.length?narrow()?siteCards(L):h("div",{class:"wrap"},h("table",{},h("thead",{},h("tr",{},h("th",{},"チェック項目"),L.map(c=>h("th",{},md(c.date),h("div",{class:"sub"},c.venue||""))))),
+   h("tbody",{},C.map(k=>h("tr",{},h("td",{class:"first"},k.name),L.map(c=>{const m=(c.marks||{})[k.id];return h("td",{class:"click mark"+(m?" r"+m:""),onclick:()=>siteDetail(c.id)},m||"―")}))),
+    h("tr",{},h("td",{class:"first"},"総合判定"),L.map(c=>{const j=siteJudge(c.marks||{});return h("td",{class:"click",onclick:()=>siteDetail(c.id)},j?chip(j.mark,j.label):"―")}))))):h("p",{},"記録はまだありません。")];
+}
+function siteDetail(id){
+ const c=data.siteChecks.find(x=>x.id===id);if(!c)return;const j=siteJudge(c.marks||{});
+ show(h("h2",{},`${personName(c.personId)}｜${c.venue||"現場設営"}`),h("p",{},`${c.date}　最終確認者：${c.checker||"―"}`),j?h("p",{},chip(j.mark,j.label)):null,
+  live("site","criteria").filter(k=>(c.marks||{})[k.id]||(c.comments||{})[k.id]).map(k=>h("div",{class:"row"},h("span",{},k.name,h("div",{class:"sub"},(c.comments||{})[k.id]||"")),chip((c.marks||{})[k.id],(c.marks||{})[k.id]||"―"))),
+  c.note?h("p",{},c.note):null,
+  replyBox("siteChecks",c,live("site","criteria")),
+  h("div",{class:"actions"},h("button",{onclick:()=>{close();startSite(c.personId,c)}},"修正する"),h("button",{onclick:close},"閉じる"),confirmBtn("削除",async()=>{if(await write(()=>db.collection("siteChecks").doc(c.id).delete()))close()})));
+}
+function siteInput(){
+ if(!siteDraft)siteDraft=newSite();const d=siteDraft,C=live("site","criteria"),j=siteJudge(d.marks);
+ const txt=(k,type)=>{const e=h("input",{type,oninput:ev=>{d[k]=ev.target.value}});e.value=d[k]||"";return e};
+ const sel=h("select",{onchange:e=>{d.personId=e.target.value}},h("option",{value:""},"選んでください"),people().map(p=>h("option",{value:p.id},p.name)));sel.value=d.personId;
+ const field=(l,e)=>h("div",{},h("label",{},l,e));
+ return[h("div",{class:"card"},h("h2",{},d.id?"現場設営チェックの修正":"現場設営 品質・安全チェック"),h("div",{class:"form"},field("設営日",txt("date","date")),field("現場・式場名",txt("venue","text")),field("最終確認者",txt("checker","text")))),
+  C.map((c,n)=>h("div",{class:"card crit"},h("h3",{},`${n+1}. ${c.name}`,h("span",{class:"sub"},"　"+(c.hint||""))),
+   h("div",{class:"opts"},MARKS.map(m=>h("button",{class:"opt"+(d.marks[c.id]===m?" sel r"+m:""),"aria-pressed":String(d.marks[c.id]===m),onclick:()=>{if(d.marks[c.id]===m)delete d.marks[c.id];else d.marks[c.id]=m;render()}},h("span",{class:"mark"},m),h("span",{},c[m]||"")))))),
+  h("div",{class:"card"},j?[h("h2",{},"総合判定：",chip(j.mark,j.label)),h("p",{class:"sub"},`◎${j.a}　〇${j.b}　△${j.c}（${j.filled}/${j.total}項目入力）　引き渡し条件：◎${j.pass}項目以上かつ△0`)]:h("p",{class:"sub"},"項目を選ぶと判定が出ます。"),
+   h("div",{class:"actions"},h("button",{class:"primary",disabled:saving,onclick:async()=>{
+     const miss=[[d.personId,"設営担当"],[d.date,"設営日"],[(d.checker||"").trim(),"最終確認者"],[Object.keys(d.marks).length,"評価"]].filter(x=>!x[0]).map(x=>x[1]);
+     if(miss.length){say("入力してください："+miss.join("、"));scrollTo(0,0);return}
+     saving=true;render();const ok=await put("siteChecks",{...d,createdAt:d.createdAt||Date.now()});saving=false;
+     if(ok){delete siteDrafts[d.personId];openMember(d.personId,"site")}else render()}},"保存"),h("button",{onclick:()=>move(()=>{delete siteDrafts[d.personId];mode="view"})},"やめる")))];
+}
+/* ---- 設営・告別の項目編集 ---- */
+const Q=[["name","チェック項目"],["hint","現場確認の目安"],["◎","◎ 合格の基準","area"],["〇","〇 要手直しの基準","area"],["△","△ 再設営の基準","area"]];
+const CL=[["text","チェック項目","area"],["step","STEP（例：STEP 1）"],["stage","段階"],["cat","カテゴリ"]];
+const TRAIN=[["site","criteria","現場設営の品質チェック項目",Q,x=>x.name],
+ ["setsuei","items","設営チェックリスト",CL,x=>`${x.step}　${x.text}`],["kokubetsu","items","告別チェックリスト",CL,x=>`${x.step}　${x.text}`],
+ ["standard","steps","到達STEP",[["step","STEP"],["stage","段階"],["setsuei","設営の到達基準","area"],["kokubetsu","告別式の到達基準","area"]],x=>`${x.step} ${x.stage}`],
+ ["standard","axes","認定の評価軸",[["name","評価軸"],["req","区分"],["setsuei","一人設営の合格基準","area"],["kokubetsu","一人告別式の合格基準","area"]],x=>x.name]];
+function editTrain(id,key,title,fields,entry){
+ const commit=fn=>{const cur=JSON.parse(JSON.stringify(cfg(id)));cur.id=id;fn(cur[key]=cur[key]||[]);return put("training",cur)};
+ formModal(title+(entry?"の編集":"に追加"),fields.map(([k,l,t])=>[k,l,entry&&entry[k],t]),v=>commit(L=>{const k=entry?L.findIndex(x=>x.id===entry.id):-1;if(k<0)L.push({id:uid(),...v});else L[k]={...L[k],...v}}),
+  entry?confirmBtn("この項目を外す",async()=>{if(await commit(L=>{const k=L.findIndex(x=>x.id===entry.id);if(k>=0)L[k].hidden=true}))close()}):null);
+}
+
+/* ---- 入力 ---- */
+function newDraft(){const s=sheet();return{sheetId:s.id,personId:personId||"",itemId:"",date:todayStr(),checker:draft&&draft.checker||who,marks:{},comments:{},rating:"",manual:false,note:"",mode:"full"}}
+function input(){
+ if(!draft||!data.sheets.some(s=>s.id===draft.sheetId))draft=newDraft();
+ const d=draft, s=data.sheets.find(x=>x.id===d.sheetId), I=items(s);
+ if(!people().length||!I.length)return[h("p",{},"「メンバー」で名前を、「設定」で制作項目を登録してください。")];
+ const sel=(k,opts,blank)=>{const e=h("select",{onchange:ev=>{d[k]=ev.target.value;if(k==="sheetId"){sheetId=d.sheetId;d.itemId="";d.marks={};d.comments={};if(!d.manual)d.rating=""}render()}},blank?h("option",{value:""},blank):null,opts.map(([v,l])=>h("option",{value:v},l)));e.value=d[k];return e};
+ const txt=(k,type,ph)=>{const e=h("input",{type,placeholder:ph,oninput:ev=>{d[k]=ev.target.value}});e.value=d[k];return e};
+ const j=d.mode==="full"?judge(s,d.marks):null;
+ if(!d.manual)d.rating=j?j.mark:(d.mode==="full"?"":d.rating);
+ const item=I.find(i=>i.id===d.itemId);
+ const field=(l,e)=>h("div",{},h("label",{},l,e));
+ return[
+  h("div",{class:"card"},h("h2",{},d.id?"記録の修正":"新しい品質チェック"),
+   h("div",{class:"form"},field("制作物",sel("itemId",I.map(i=>[i.id,i.name]),"選んでください")),field("実施日",txt("date","date")),field("チェック者",txt("checker","text","名前"))),
+   item?h("p",{class:"sub"},[item.desc,item.time&&"標準時間 "+item.time,item.price].filter(Boolean).join("　／　")):null,
+   h("div",{class:"bar"},[["full","品質チェックをする"],["quick","評価だけ記録する"]].map(([m,l])=>h("button",{class:d.mode===m?"on":null,onclick:()=>{d.mode=m;d.manual=false;d.rating="";render()}},l)))),
+  d.mode==="full"?(s.criteria||[]).map((c,n)=>h("div",{class:"card crit"},h("h3",{},`${n+1}. ${c.name}`,h("span",{class:"sub"},"　"+(c.hint||""))),
+     h("div",{class:"opts"},MARKS.map(m=>h("button",{class:"opt"+(d.marks[c.id]===m?" sel r"+m:""),"aria-pressed":String(d.marks[c.id]===m),onclick:()=>{if(d.marks[c.id]===m)delete d.marks[c.id];else d.marks[c.id]=m;render()}},h("span",{class:"mark"},m),h("span",{},h("b",{},QUAL[m]+"："),c[m]||"")))))):null,
+  h("div",{class:"card"},
+   j?h("div",{},h("h2",{},"総合判定：",h("span",{class:"chip r"+j.mark},j.label)),h("p",{class:"sub"},`◎${j.a}　〇${j.b}　△${j.c}（${j.filled}/${s.criteria.length}項目入力）　合格条件：◎${s.passMin||6}項目以上かつ△0`)):null,
+   h("p",{},h("b",{},"累積表につける評価"),h("span",{class:"sub"},d.mode==="full"?"　判定から自動で入ります。時間内・再現性をみて変更できます。":"")),
+   h("div",{class:"big"},MARKS.map(m=>h("button",{class:d.rating===m?"sel r"+m:"",onclick:()=>{d.rating=m;d.manual=true;render()}},`${m} ${SKILL[m]}`))),
+   h("div",{class:"actions"},h("button",{class:"primary",disabled:saving,onclick:saveCheck},"保存して累積表に反映"),h("button",{onclick:()=>move(()=>{delete drafts[dkey()];mode="view"})},"やめる")))];
+}
+async function saveCheck(){
+ const d=draft;
+ const miss=[[d.personId,"メンバー"],[d.itemId,"制作物"],[d.date,"実施日"],[d.checker.trim(),"チェック者"],[d.rating,"累積表につける評価"]].filter(x=>!x[0]).map(x=>x[1]);
+ if(miss.length){say("入力してください："+miss.join("、"));scrollTo(0,0);return}
+ const {manual,mode,...rec}=d;
+ if(mode==="quick"){rec.marks={};rec.comments={}}
+ rec.createdAt=d.createdAt||Date.now();
+ saving=true;render();const ok=await put("checks",rec);saving=false;
+ if(ok){delete drafts[d.personId+"|"+d.sheetId];sheetId=d.sheetId;openMember(d.personId,"skill");return}
+ render();scrollTo(0,0);
+}
+function detail(id){
+ const c=data.checks.find(x=>x.id===id);if(!c)return;
+ const s=data.sheets.find(x=>x.id===c.sheetId)||{criteria:[],items:[]}, i=(s.items||[]).find(x=>x.id===c.itemId)||{}, j=judge(s,c.marks||{});
+ show(h("h2",{},`${personName(c.personId)}｜${i.name||""}`),h("p",{},`${c.date}　チェック者：${c.checker||"―"}`),
+  h("p",{},"累積評価：",h("span",{class:"chip r"+(c.rating||"")},c.rating?`${c.rating} ${SKILL[c.rating]}`:"―"),j?`　品質判定：${j.label}`:""),
+  (s.criteria||[]).filter(k=>(c.marks||{})[k.id]||(c.comments||{})[k.id]).map(k=>h("div",{class:"row"},h("span",{},k.name,h("div",{class:"sub"},(c.comments||{})[k.id]||"")),h("span",{class:"chip mark r"+((c.marks||{})[k.id]||"")},(c.marks||{})[k.id]||"―"))),
+  c.note?h("p",{},c.note):null,
+  replyBox("checks",c,s.criteria||[]),
+  h("div",{class:"actions"},h("button",{onclick:()=>{close();draft={marks:{},comments:{},note:"",checker:"",...JSON.parse(JSON.stringify(c)),manual:true,mode:Object.keys(c.marks||{}).length?"full":"quick"};move(()=>{view="main";selId=c.personId;cat=c.sheetId;mode="input";drafts[dkey()]=draft})}},"修正する"),
+   h("button",{onclick:close},"閉じる"),confirmBtn("削除",async()=>{if(await write(()=>db.collection("checks").doc(c.id).delete()))close()})));
+}
+
+/* ---- 設定 ---- */
+const uid=()=>"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function editSheet(s){formModal("制作表の名前",[["name","名前",s.name],["passMin","合格に必要な◎の数",s.passMin||6,"number"]],v=>put("sheets",{...clone(s),name:v.name,passMin:Math.max(1,+v.passMin||6)}))}
+function addSheet(){const base=sheet();formModal("制作表を追加（今の表の品質基準をコピー）",[["name","新しい表の名前",""]],v=>{const id=uid();return put("sheets",{id,name:v.name,order:data.sheets.length,passMin:base?base.passMin:6,items:[],criteria:base?clone(base.criteria):[]}).then(ok=>{if(ok)sheetId=id;return ok})})}
+function editList(s,key,entry){
+ const isItem=key==="items";
+ const fields=isItem?[["name","制作項目",entry&&entry.name],["cat","カテゴリー",entry&&entry.cat],["desc","制作内容",entry&&entry.desc,"area"],["time","標準時間",entry&&entry.time],["price","金額目安",entry&&entry.price]]
+  :[["name","チェック項目",entry&&entry.name],["hint","判定の目安",entry&&entry.hint],["◎","◎ 合格の基準",entry&&entry["◎"],"area"],["〇","〇 要改善の基準",entry&&entry["〇"],"area"],["△","△ 再指導の基準",entry&&entry["△"],"area"]];
+ const commit=fn=>{const cur=clone(data.sheets.find(x=>x.id===s.id));fn(cur[key]=cur[key]||[]);return put("sheets",cur)};
+ formModal((isItem?"制作項目":"チェック項目")+(entry?"の編集":"を追加"),fields,v=>commit(l=>{const k=entry?l.findIndex(x=>x.id===entry.id):-1;if(k<0)l.push({id:uid(),...v});else l[k]={...l[k],...v}}),
+  entry?confirmBtn("この項目を外す",async()=>{if(await commit(l=>{const k=l.findIndex(x=>x.id===entry.id);if(k>=0)l[k].hidden=true}))close()}):null);
+}
+function settings(){
+ const s=sheet();
+ const list=(title,rows,add,label)=>h("div",{class:"card"},h("h2",{},title),rows,h("div",{class:"actions"},h("button",{onclick:add},label)));
+ const row=(t,sub,fn)=>h("div",{class:"row"},h("span",{},t,h("div",{class:"sub"},sub||"")),h("button",{onclick:fn},"編集"));
+ return[accountCard(),memberSettings(),h("h2",{},"花の制作（フル・セミ）の項目"),h("div",{class:"bar"},s?sheetTabs():null,h("button",{onclick:addSheet},"＋ 制作表を追加"),s?h("button",{onclick:()=>editSheet(s)},"この表の名前・合格条件"):null),
+  h("div",{class:"two"},
+   s?list("制作項目",items(s).map(i=>row(i.name,[i.cat,i.time,i.price].filter(Boolean).join(" ／ "),()=>editList(s,"items",i))),()=>editList(s,"items"),"＋ 制作項目を追加"):null,
+   s?list("品質チェック項目",(s.criteria||[]).filter(c=>!c.hidden).map(c=>row(c.name,c.hint,()=>editList(s,"criteria",c))),()=>editList(s,"criteria"),"＋ チェック項目を追加"):null),
+  h("h2",{},"設営・告別の項目"),h("div",{class:"two"},TRAIN.map(([id,key,title,fields,label])=>list(title,(cfg(id)[key]||[]).filter(x=>!x.hidden).map(x=>row(label(x),"",()=>editTrain(id,key,title,fields,x))),()=>editTrain(id,key,title,fields),"＋ 追加")))];
+}
+
+/* ---- render ---- */
+let dirty=false;
+function render(){
+ data.sheets.sort(byOrder);data.people.sort(byOrder);
+ if(ready())fixSelection();
+ document.documentElement.dataset.cat=view==="main"&&ready()?cat:"";
+ $("#nav").replaceChildren(...navBar());
+ if(!ready()){return}
+ const y=scrollY, x=[...document.querySelectorAll(".wrap")].map(w=>w.scrollLeft);
+ let content;
+ {
+  if(!sheetId&&data.sheets[0])sheetId=data.sheets[0].id;
+  /* hidden criteria stay out of forms and judgement */
+  const all=data.sheets;
+  if(view!=="settings")data.sheets=all.map(s=>({...s,criteria:(s.criteria||[]).filter(c=>!c.hidden)}));
+  content=[page()];data.sheets=all;
+ }
+ $("#main").replaceChildren(...content.flat(4).filter(Boolean));
+ document.querySelectorAll(".wrap").forEach((w,i)=>w.scrollLeft=x[i]||0);scrollTo(0,y);
+}
+const typing=()=>{const a=document.activeElement;return a&&$("#main").contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)};
+function refresh(){if(typing()){dirty=true;return}render()}
+document.addEventListener("focusout",()=>{if(dirty)setTimeout(()=>{if(dirty&&!typing()){dirty=false;render()}},200)});
+
+fromHash();addEventListener("hashchange",()=>{fromHash();render()});
+render();
+/* ---- ログインとデータの読み込み（Firebase） ---- */
+let stops=[];
+function loginScreen(msg){
+ $("#nav").replaceChildren();$("#status").textContent="";
+ const mail=h("input",{type:"email",autocomplete:"username",required:true}),pw=h("input",{type:"password",autocomplete:"current-password",required:true}),err=h("p",{class:"sub",role:"alert"},msg||"");
+ const form=h("form",{class:"card f",style:"max-width:420px",onsubmit:async e=>{e.preventDefault();err.textContent="ログイン中…";
+   try{await firebase.auth().signInWithEmailAndPassword(mail.value.trim(),pw.value)}catch(x){err.textContent="ログインできませんでした。メールアドレスとパスワードを確認してください。"}}},
+  h("h2",{},"ログイン"),h("label",{},"メールアドレス"),mail,h("label",{},"パスワード"),pw,err,
+  h("div",{class:"actions"},h("button",{class:"primary",type:"submit"},"ログイン"),h("button",{type:"button",onclick:async()=>{if(!mail.value.trim()){err.textContent="メールアドレスを入力してから押してください。";return}
+    try{await firebase.auth().sendPasswordResetEmail(mail.value.trim())}catch(x){}err.textContent="登録されている場合は、パスワード再設定のメールが届きます。"}},"パスワードを忘れた")));
+ $("#main").replaceChildren(form);
+}
+function blocked(user){
+ stops.forEach(f=>f());stops=[];$("#nav").replaceChildren();$("#status").textContent="";
+ $("#main").replaceChildren(h("div",{class:"card"},h("h2",{},"利用の許可がまだありません"),h("p",{},"管理者に、次のIDを伝えてください。"),h("p",{},h("b",{style:"word-break:break-all"},user.uid)),
+  h("div",{class:"actions"},h("button",{onclick:()=>location.reload()},"もう一度確認"),h("button",{onclick:()=>firebase.auth().signOut()},"ログアウト"))));
+}
+function accountCard(){
+ const file=h("input",{type:"file",accept:".json,application/json",onchange:async e=>{
+   const f=e.target.files[0];if(!f)return;
+   if(data.sheets.length){say("すでにデータがあるため、取り込みは行いません。");return}
+   let seed;try{seed=JSON.parse(await f.text())}catch(x){say("ファイルを読み込めませんでした。");return}
+   if(!seed||!seed.sheets||!seed.training){say("初期データのファイルではありません。");return}
+   if(await write(async()=>{const batch=db.batch();for(const col of Object.keys(data))for(const [id,body] of Object.entries(seed[col]||{}))batch.set(db.collection(col).doc(id),body);await batch.commit()})){cat="";say("初期データを取り込みました。");render()}}});
+ return h("div",{class:"card"},h("h2",{},"アカウント"),h("p",{class:"sub"},(firebase.auth().currentUser||{}).email||""),
+  data.sheets.length?null:h("div",{class:"f"},h("label",{},"初期データの取り込み（最初の1回だけ）"),file),
+  h("div",{class:"actions"},h("button",{onclick:()=>firebase.auth().signOut()},"ログアウト")));
+}
+function start(user){
+ let denied=false;$("#main").replaceChildren();$("#status").textContent="読み込み中…";
+ const timer=setTimeout(()=>say("データをまだ読み込めていません。通信状況を確認してください。"),10000);
+ for(const col of Object.keys(data))stops.push(db.collection(col).onSnapshot(q=>{
+   data[col]=q.docs.map(d=>({id:d.id,...d.data()}));loaded[col]=true;
+   if(ready()){clearTimeout(timer);if($("#status").textContent==="読み込み中…"){$("#status").textContent="";say("");if(!data.sheets.length)view="settings"}refresh()}
+  },e=>{clearTimeout(timer);if(e.code==="permission-denied"){if(!denied){denied=true;blocked(user)}}else{$("#status").textContent="";say("データを読み込めませんでした。ページを開き直してください。")}}));
+}
+(()=>{
+ if(!window.firebase){$("#status").textContent="";say("Firebaseを読み込めませんでした。通信状況を確認して開き直してください。");return}
+ if(!window.FIREBASE_CONFIG||String(window.FIREBASE_CONFIG.apiKey).startsWith("ここに")){$("#status").textContent="";say("firebase-config.js に、Firebaseの設定値を入れてください。");$("#nav").replaceChildren();return}
+ firebase.initializeApp(window.FIREBASE_CONFIG);
+ firebase.auth().onAuthStateChanged(user=>{
+  stops.forEach(f=>f());stops=[];close();say("");
+  for(const k of Object.keys(data)){data[k]=[];loaded[k]=false}
+  if(!user){db=null;loginScreen();return}
+  db=firebase.firestore();start(user);
+ });
+})();
+</script></body></html>

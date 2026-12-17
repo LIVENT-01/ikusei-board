@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 利用を許可する人は、コンソールで allowed/{ユーザーUID} を作成して登録する
+    function isMember() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/allowed/$(request.auth.uid));
+    }
+    match /sheets/{id}     { allow read, write: if isMember(); }
+    match /people/{id}     { allow read, write: if isMember(); }
+    match /checks/{id}     { allow read, write: if isMember(); }
+    match /training/{id}   { allow read, write: if isMember(); }
+    match /siteChecks/{id} { allow read, write: if isMember(); }
+    match /marks/{id}      { allow read, write: if isMember(); }
+    // allowed はアプリからは読み書きできない（コンソールのみ）
+  }
+}
