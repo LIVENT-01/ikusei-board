@@ -68,6 +68,7 @@ td.text{text-align:left;min-width:220px;font-size:13px}.pick{display:flex;gap:4p
 :root[data-cat=setup]{--bg:#131a13;--card:#1b251b;--head:#253325;--line:#374a37;--acc:#a9dcaa}
 }
 .reply{border-top:2px solid var(--line);margin-top:14px;padding-top:12px}.wait{border-color:var(--acc);border-width:2px}
+.pname{font-size:19px;font-weight:800;line-height:1.35}p.pname{margin:10px 0 0;font-size:22px}select.pname{font-size:18px}
 </style></head><body>
 <header><h1>✿ 育成ボード</h1>
 <nav id="nav"></nav><span id="status">読み込み中…</span></header>
@@ -126,7 +127,7 @@ function sheetTabs(){return data.sheets.map(s=>h("button",{class:s.id===sheet().
 const meter=(counts,total)=>h("div",{class:"meter",role:"img","aria-label":MARKS.map(m=>m+counts[m]).join(" ")},MARKS.map(m=>h("i",{class:"r"+m,style:`width:${total?counts[m]/total*100:0}%`})));
 const tally=(pid,s)=>{const c={"◎":0,"〇":0,"△":0};items(s).forEach(i=>{const l=latest(pid,s.id,i.id);if(l)c[l.rating]++});return c};
 
-/* ---- 見える化 ---- */
+/* ---- 一覧表 ---- */
 /* ---- 設営・告別の共通 ---- */
 let memberTab="top", siteDraft=null;
 let who="";try{who=localStorage.getItem("who")||""}catch(e){}
@@ -155,10 +156,10 @@ function mobileNav(){
  const tab=(on,icon,label,fn)=>h("button",{class:on?"on":null,"aria-current":on?"page":null,onclick:()=>move(fn)},h("span",{class:"ic","aria-hidden":"true"},icon),label);
  return[main?h("label",{class:"msel"},h("span",{},"メンバー"),sel):h("div",{class:"msel"},h("b",{},"設定")),
   main&&ready()?h("div",{class:"seg"},data.sheets.map(s=>seg(cat===s.id,s.name,()=>{cat=s.id})),seg(cat==="setup","設営・告別",()=>{cat="setup"})):null,
-  h("div",{class:"tabbar"},tab(main&&mode==="view","📊","見える化",()=>{view="main";mode="view"}),tab(main&&mode==="input","✏️","チェック入力",()=>{view="main";mode="input"}),tab(!main,"⚙️","設定",()=>{view="settings"}))].filter(Boolean);
+  h("div",{class:"tabbar"},tab(main&&mode==="view","📊","一覧表",()=>{view="main";mode="view"}),tab(main&&mode==="input","✏️","チェック入力",()=>{view="main";mode="input"}),tab(!main,"⚙️","設定",()=>{view="settings"}))].filter(Boolean);
 }
 const ledgerCards=(p,s)=>h("div",{},items(s).map(i=>{const H=history(p.id,s.id,i.id),l=latest(p.id,s.id,i.id);
- return h("div",{class:"card"},h("div",{class:"itemhead"},h("div",{},h("b",{},i.name),h("div",{class:"sub"},[i.time,i.price].filter(Boolean).join(" ／ "))),h("span",{class:"big-mark"+(l?" r"+l.rating:"")},l?l.rating:"―")),
+ return h("div",{class:"card"},h("div",{class:"itemhead"},h("div",{},h("b",{class:"pname"},i.name),h("div",{class:"sub"},[i.time,i.price].filter(Boolean).join(" ／ "))),h("span",{class:"big-mark"+(l?" r"+l.rating:"")},l?l.rating:"―")),
   h("div",{class:"hist"},H.map(c=>h("button",{class:c.rating?"r"+c.rating:"",onclick:()=>detail(c.id)},`${c.rating||"―"} ${md(c.date)} ${c.checker||""}`)),h("button",{onclick:()=>startCheck(p.id,i.id)},"＋ チェック")))}));
 const siteCards=L=>h("div",{},L.map(c=>{const j=siteJudge(c.marks||{});return h("button",{class:"wide rec",onclick:()=>siteDetail(c.id)},h("span",{},`${md(c.date)} ${c.venue||""}`),j?chip(j.mark,j.label):"―")}));
 const certCards=(p,rows,prefix,titleOf)=>h("div",{},rows.map(x=>h("div",{class:"card"},h("b",{},titleOf(x)),h("span",{class:"sub"},"　"+(x.stage||x.req||"")),
@@ -167,7 +168,7 @@ const certCards=(p,rows,prefix,titleOf)=>h("div",{},rows.map(x=>h("div",{class:"
 const hasReply=r=>Object.values(r.reply||{}).some(Boolean);
 const needsReply=r=>!hasReply(r)&&Object.keys(r.marks||{}).length>0;
 function replyBox(col,rec,crits){
- const rows=crits.filter(k=>["〇","△"].includes((rec.marks||{})[k.id])||(rec.comments||{})[k.id]||(rec.reply||{})[k.id]).map(k=>({id:k.id,label:`${(rec.marks||{})[k.id]||""} ${k.name}`,note:(rec.comments||{})[k.id]}));
+ const rows=crits.filter(k=>(rec.marks||{})[k.id]||(rec.comments||{})[k.id]||(rec.reply||{})[k.id]).map(k=>({id:k.id,label:`${(rec.marks||{})[k.id]||""} ${k.name}`,note:(rec.comments||{})[k.id]}));
  rows.push({id:"all",label:"全体"});
  const els=rows.map(r=>{const e=h("textarea",{rows:2,"aria-label":r.label+"の是正・コメント",placeholder:"言われたこと、直したこと、次にどうするか"});e.value=(rec.reply||{})[r.id]||"";return[r,e]});
  const msg=h("span",{class:"sub",role:"status"},rec.replyAt?`最終記入 ${md(rec.replyAt)}`:"");
@@ -190,7 +191,7 @@ function waitCard(p){
  return list.length?h("div",{class:"card wait"},h("h2",{},`振り返りの記入待ち（${list.length}件）`),list.map(x=>h("div",{class:"row"},h("span",{},x.t),h("button",{onclick:x.open},"記入")))):null;
 }
 
-/* ---- 画面の切り替え：メンバー → 分野 → 見える化／チェック入力 ---- */
+/* ---- 画面の切り替え：メンバー → 分野 → 一覧表／チェック入力 ---- */
 let selId="", cat="", mode="view", setupTab="site";
 const drafts={}, siteDrafts={};
 const dkey=()=>selId+"|"+cat;
@@ -213,7 +214,7 @@ function navBar(){
  const rows=[h("div",{class:"level l-member"},h("span",{class:"tag"},"メンバー"),people().map(p=>btn(main&&selId===p.id,p.name,()=>{view="main";selId=p.id})),btn(!main,"⚙ 設定",()=>{view="settings"},"setting"))];
  if(main&&ready()){
   rows.push(h("div",{class:"level l-cat"},h("span",{class:"tag"},"分野"),data.sheets.map(s=>btn(cat===s.id,s.name,()=>{cat=s.id})),btn(cat==="setup","設営・告別",()=>{cat="setup"})));
-  if(selId)rows.push(h("div",{class:"level"},h("span",{class:"tag"},"画面"),btn(mode==="view","見える化",()=>{mode="view"}),btn(mode==="input","チェック入力",()=>{mode="input"})));
+  if(selId)rows.push(h("div",{class:"level"},h("span",{class:"tag"},"画面"),btn(mode==="view","一覧表",()=>{mode="view"}),btn(mode==="input","チェック入力",()=>{mode="input"})));
  }
  return rows;
 }
@@ -272,7 +273,7 @@ function ledger(p){
   h("div",{class:"card"},h("div",{},MARKS.map(m=>h("span",{class:"chip r"+m,style:"margin-right:8px"},`${m} ${SKILL[m]} ${t[m]}`)),h("span",{class:"sub"},`未経験 ${I.length-t["◎"]-t["〇"]-t["△"]}`)),meter(t,I.length)),
   narrow()?ledgerCards(p,s):h("div",{class:"wrap"},h("table",{},
    h("thead",{},h("tr",{},h("th",{},"制作項目"),h("th",{},"標準時間・金額"),Array.from({length:n},(_,k)=>h("th",{},`${k+1}回目`)),h("th",{},"追加"))),
-   h("tbody",{},I.map((i,r)=>h("tr",{},h("td",{class:"first",title:i.desc||""},h("div",{class:"sub"},i.cat||""),i.name),
+   h("tbody",{},I.map((i,r)=>h("tr",{},h("td",{class:"first",title:i.desc||""},h("div",{class:"sub"},i.cat||""),h("div",{class:"pname"},i.name)),
      h("td",{},i.time||"",h("div",{class:"sub"},i.price||"")),
      Array.from({length:n},(_,k)=>{const c=H[r][k];return c?h("td",{class:"click"+(c.rating?" r"+c.rating:""),onclick:()=>detail(c.id)},h("div",{class:"mark"},c.rating||"―"),h("div",{class:"sub"},`${md(c.date)} ${c.checker||""}`)):h("td",{})}),
      h("td",{},h("button",{"aria-label":i.name+"のチェックを入力",onclick:()=>startCheck(p.id,i.id)},"＋")))))))];
@@ -381,29 +382,28 @@ function input(){
  if(!people().length||!I.length)return[h("p",{},"「メンバー」で名前を、「設定」で制作項目を登録してください。")];
  const sel=(k,opts,blank)=>{const e=h("select",{onchange:ev=>{d[k]=ev.target.value;if(k==="sheetId"){sheetId=d.sheetId;d.itemId="";d.marks={};d.comments={};if(!d.manual)d.rating=""}render()}},blank?h("option",{value:""},blank):null,opts.map(([v,l])=>h("option",{value:v},l)));e.value=d[k];return e};
  const txt=(k,type,ph)=>{const e=h("input",{type,placeholder:ph,oninput:ev=>{d[k]=ev.target.value}});e.value=d[k];return e};
- const j=d.mode==="full"?judge(s,d.marks):null;
- if(!d.manual)d.rating=j?j.mark:(d.mode==="full"?"":d.rating);
+ const j=judge(s,d.marks);
+ if(!d.manual)d.rating=j?j.mark:"";
  const item=I.find(i=>i.id===d.itemId);
  const field=(l,e)=>h("div",{},h("label",{},l,e));
  return[
   h("div",{class:"card"},h("h2",{},d.id?"記録の修正":"新しい品質チェック"),
-   h("div",{class:"form"},field("制作物",sel("itemId",I.map(i=>[i.id,i.name]),"選んでください")),field("実施日",txt("date","date")),field("チェック者",txt("checker","text","名前"))),
-   item?h("p",{class:"sub"},[item.desc,item.time&&"標準時間 "+item.time,item.price].filter(Boolean).join("　／　")):null,
-   h("div",{class:"bar"},[["full","品質チェックをする"],["quick","評価だけ記録する"]].map(([m,l])=>h("button",{class:d.mode===m?"on":null,onclick:()=>{d.mode=m;d.manual=false;d.rating="";render()}},l)))),
-  d.mode==="full"?(s.criteria||[]).map((c,n)=>h("div",{class:"card crit"},h("h3",{},`${n+1}. ${c.name}`,h("span",{class:"sub"},"　"+(c.hint||""))),
-     h("div",{class:"opts"},MARKS.map(m=>h("button",{class:"opt"+(d.marks[c.id]===m?" sel r"+m:""),"aria-pressed":String(d.marks[c.id]===m),onclick:()=>{if(d.marks[c.id]===m)delete d.marks[c.id];else d.marks[c.id]=m;render()}},h("span",{class:"mark"},m),h("span",{},h("b",{},QUAL[m]+"："),c[m]||"")))))):null,
+   h("div",{class:"form"},field("制作物",Object.assign(sel("itemId",I.map(i=>[i.id,i.name]),"選んでください"),{className:"pname"})),field("実施日",txt("date","date")),field("チェック者",txt("checker","text","名前"))),
+   item?h("p",{class:"pname"},item.name):null,
+   item?h("p",{class:"sub"},[item.desc,item.time&&"標準時間 "+item.time,item.price].filter(Boolean).join("　／　")):null),
+  (s.criteria||[]).map((c,n)=>h("div",{class:"card crit"},h("h3",{},`${n+1}. ${c.name}`,h("span",{class:"sub"},"　"+(c.hint||""))),
+     h("div",{class:"opts"},MARKS.map(m=>h("button",{class:"opt"+(d.marks[c.id]===m?" sel r"+m:""),"aria-pressed":String(d.marks[c.id]===m),onclick:()=>{if(d.marks[c.id]===m)delete d.marks[c.id];else d.marks[c.id]=m;render()}},h("span",{class:"mark"},m),h("span",{},h("b",{},QUAL[m]+"："),c[m]||"")))))),
   h("div",{class:"card"},
    j?h("div",{},h("h2",{},"総合判定：",h("span",{class:"chip r"+j.mark},j.label)),h("p",{class:"sub"},`◎${j.a}　〇${j.b}　△${j.c}（${j.filled}/${s.criteria.length}項目入力）　合格条件：◎${s.passMin||6}項目以上かつ△0`)):null,
-   h("p",{},h("b",{},"累積表につける評価"),h("span",{class:"sub"},d.mode==="full"?"　判定から自動で入ります。時間内・再現性をみて変更できます。":"")),
+   h("p",{},h("b",{},"累積表につける評価"),h("span",{class:"sub"},"　判定から自動で入ります。時間内・再現性をみて変更できます。")),
    h("div",{class:"big"},MARKS.map(m=>h("button",{class:d.rating===m?"sel r"+m:"",onclick:()=>{d.rating=m;d.manual=true;render()}},`${m} ${SKILL[m]}`))),
    h("div",{class:"actions"},h("button",{class:"primary",disabled:saving,onclick:saveCheck},"保存して累積表に反映"),h("button",{onclick:()=>move(()=>{delete drafts[dkey()];mode="view"})},"やめる")))];
 }
 async function saveCheck(){
  const d=draft;
- const miss=[[d.personId,"メンバー"],[d.itemId,"制作物"],[d.date,"実施日"],[d.checker.trim(),"チェック者"],[d.rating,"累積表につける評価"]].filter(x=>!x[0]).map(x=>x[1]);
+ const miss=[[d.personId,"メンバー"],[d.itemId,"制作物"],[d.date,"実施日"],[d.checker.trim(),"チェック者"],[d.id||Object.keys(d.marks).length,"品質チェック項目"],[d.rating,"累積表につける評価"]].filter(x=>!x[0]).map(x=>x[1]);
  if(miss.length){say("入力してください："+miss.join("、"));scrollTo(0,0);return}
  const {manual,mode,...rec}=d;
- if(mode==="quick"){rec.marks={};rec.comments={}}
  rec.createdAt=d.createdAt||Date.now();
  saving=true;render();const ok=await put("checks",rec);saving=false;
  if(ok){delete drafts[d.personId+"|"+d.sheetId];sheetId=d.sheetId;openMember(d.personId,"skill");return}
